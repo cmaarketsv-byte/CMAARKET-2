@@ -3,37 +3,37 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09090b">
-<title>CMAARKET | Mi Negocio</title>
+<title>CMAARKET | Tu mercado digital</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
-  --bg:#09090b;--panel:#171216;--panel2:#21171c;
-  --red:#a30f24;--fire:#e32938;--gold:#d8ad55;
-  --white:#f7f3f0;--muted:#aaa0a2;--line:#392a30;
+--bg:#09090b;--panel:#171216;--panel2:#21171c;
+--red:#a30f24;--fire:#e32938;--gold:#d8ad55;
+--white:#f7f3f0;--muted:#aaa0a2;--line:#392a30
 }
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 80% -10%,#3b101b 0,transparent 34%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .wrap{max-width:1100px;margin:auto;padding:14px 15px 100px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:10px 0 18px}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 0 20px;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:2px}
 .logo{width:40px;height:40px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:22px}
-.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
-.status{font-size:10px;color:var(--gold);border:1px solid #624c2b;border-radius:30px;padding:7px 10px}
-.hero{border:1px solid #57202c;border-radius:22px;padding:25px;background:linear-gradient(125deg,#38101b,#171014 60%,#24170e);position:relative;overflow:hidden}
-.eyebrow{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
-.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.05;margin:12px 0}
-.hero h1 span{color:var(--gold)}
-.hero p{color:#d0c4c6;line-height:1.6;max-width:550px}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
+.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px;margin-top:4px}
 .btn{background:#24191e;color:white;border:1px solid var(--line);border-radius:11px;padding:11px 14px;font-weight:bold}
 .btn.primary{background:linear-gradient(110deg,var(--red),var(--fire));border-color:#d84a58}
 .btn.gold{background:#302313;border-color:#795b2d;color:#f4d58f}
 .btn.ghost{background:transparent}
 .btn.small{padding:8px 10px;font-size:12px}
+.btn:disabled{opacity:.5}
+.hero{border:1px solid #57202c;border-radius:22px;padding:25px;background:linear-gradient(125deg,#38101b,#171014 60%,#24170e)}
+.eyebrow{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.05;margin:12px 0}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#d0c4c6;line-height:1.6;max-width:550px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
 .section{margin-top:25px}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 h2{font-size:19px;margin:0}
@@ -51,17 +51,19 @@ h3{font-size:16px;margin:0 0 10px}
 .price{font-weight:900;color:#f0c76f}
 .storeline{font-size:11px;color:var(--muted);margin-top:5px}
 .empty{border:1px dashed #59434a;border-radius:14px;padding:22px;text-align:center;color:var(--muted);grid-column:1/-1;line-height:1.5}
-.view{display:none}.view.active{display:block}
-.bottomnav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#100d10ed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
-.navbtn{background:none;border:0;color:#9d9296;font-size:10px;display:grid;gap:4px;justify-items:center;min-width:50px}
-.navbtn b{font-size:19px;font-weight:400}.navbtn.active{color:var(--gold)}
+.view{display:none}
+.view.active{display:block}
+.bottomnav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#100d10ed;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
+.navbtn{background:none;border:0;color:#9d9296;font-size:10px;display:grid;gap:4px;justify-items:center;min-width:48px}
+.navbtn b{font-size:19px;font-weight:400}
+.navbtn.active{color:var(--gold)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:12px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.field{display:grid;gap:6px;margin:9px 0}
-.field.full{grid-column:1/-1}
+.field{display:grid;gap:6px;margin:10px 0}
 .field label{font-size:12px;color:var(--muted)}
 input,textarea,select{width:100%;background:#0e0c0f;border:1px solid #44343a;border-radius:10px;padding:11px;color:white;outline:none}
 textarea{min-height:75px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.full{grid-column:1/-1}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .stat{background:#100d10;border:1px solid var(--line);padding:13px;border-radius:12px}
@@ -76,46 +78,58 @@ textarea{min-height:75px}
 .modal{position:fixed;inset:0;background:#000c;z-index:9;display:none;align-items:center;justify-content:center;padding:15px}
 .modal.open{display:flex}
 .modalbox{background:#171216;border:1px solid #60404a;border-radius:17px;padding:17px;width:min(100%,430px);max-height:90vh;overflow:auto}
-.toast{position:fixed;z-index:12;bottom:85px;left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:11px 15px;border-radius:10px;max-width:90%;font-size:13px}
 .demo-banner{background:#39240d;color:#f5d28b;border:1px solid #79572a;padding:9px 12px;border-radius:10px;font-size:11px;margin:12px 0}
 .store-preview{border:1px solid var(--gold);border-radius:15px;padding:15px;background:linear-gradient(130deg,#231117,#0f0d10)}
+.toast{position:fixed;z-index:12;bottom:85px;left:50%;transform:translateX(-50%);background:#eee;color:#111;padding:11px 15px;border-radius:10px;max-width:90%;font-size:13px}
 @media(min-width:700px){
- .wrap{padding-bottom:35px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .photo{height:165px}.stats{grid-template-columns:repeat(4,1fr)}
- .modulegrid{grid-template-columns:repeat(3,1fr)}
- .bottomnav{position:sticky;top:0;bottom:auto;border:1px solid var(--line);border-radius:14px;margin:12px auto;max-width:600px}
+.wrap{padding-bottom:35px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.photo{height:165px}
+.stats{grid-template-columns:repeat(4,1fr)}
+.modulegrid{grid-template-columns:repeat(3,1fr)}
+.bottomnav{position:sticky;top:0;bottom:auto;border:1px solid var(--line);border-radius:14px;margin:12px auto;max-width:650px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header class="top">
+<header>
  <div class="brand">
   <div class="logo">C</div>
-  <div>CMAARKET<small>MI NEGOCIO · EL SALVADOR</small></div>
+  <div>CMAARKET<small>TU MERCADO DIGITAL</small></div>
  </div>
- <div class="status" id="connection">CONECTANDO...</div>
+ <div class="actions">
+  <button class="btn small" onclick="showView('storesView')">Tiendas</button>
+  <button class="btn primary small" onclick="showView('accountView')">Mi cuenta</button>
+ </div>
 </header>
 
 <main>
 
-<!-- INICIO -->
 <section id="homeView" class="view active">
  <div class="hero">
   <div class="eyebrow">Un mercado, muchos negocios</div>
   <h1>Descubre. Compra.<br><span>Emprende.</span></h1>
-  <p>Encuentra productos y tiendas de emprendedores. Cada negocio tiene su propio espacio para mostrar lo que ofrece.</p>
+  <p>El mercado digital donde los emprendimientos salvadoreños encuentran su espacio.</p>
   <div class="actions">
-   <button class="btn primary" onclick="showView('storesView')">Explorar tiendas</button>
-   <button class="btn gold" onclick="openAuth('signup')">Crear mi negocio</button>
+   <button class="btn gold" onclick="showView('storesView')">Explorar tiendas</button>
+   <button class="btn primary" onclick="openAuth('signup')">Crear mi negocio</button>
+   <button class="btn ghost" onclick="openDemo()">Ver demostraciones</button>
   </div>
  </div>
 
+ <div class="field section">
+  <input id="searchBox" placeholder="¿Qué estás buscando?" oninput="renderProducts()">
+ </div>
+
  <section class="section">
-  <div class="section-head"><h2>Explora por categoría</h2></div>
-  <div class="chips" id="categoryChips">
-   <button class="chip active" onclick="filterCategory('Todas',this)">Todas</button>
+  <div class="section-head">
+   <h2>Explora categorías</h2>
+   <span class="tiny">EL SALVADOR</span>
+  </div>
+  <div class="chips">
+   <button class="chip active" onclick="filterCategory('Todas',this)">Todo</button>
    <button class="chip" onclick="filterCategory('Ropa',this)">Ropa</button>
    <button class="chip" onclick="filterCategory('Zapatos',this)">Zapatos</button>
    <button class="chip" onclick="filterCategory('Comida',this)">Comida</button>
@@ -125,96 +139,153 @@ textarea{min-height:75px}
  </section>
 
  <section class="section">
-  <div class="section-head"><h2>Productos destacados</h2><span class="tiny" id="productCount"></span></div>
-  <div class="grid" id="productGrid"><div class="empty">Cargando productos...</div></div>
+  <div class="section-head">
+   <h2>Productos del mercado</h2>
+   <span class="tiny" id="productCount"></span>
+  </div>
+  <div class="grid" id="productGrid">
+   <div class="empty">Cargando productos...</div>
+  </div>
  </section>
 </section>
 
-<!-- TIENDAS -->
 <section id="storesView" class="view">
- <div class="section-head"><div><div class="eyebrow">Conoce a los emprendedores</div><h2>Tiendas</h2></div></div>
- <div class="grid" id="storeGrid"><div class="empty">Cargando tiendas...</div></div>
+ <div class="eyebrow">Conoce a los emprendedores</div>
+ <h2>Tiendas</h2>
+ <div class="grid section" id="storeGrid"></div>
 </section>
 
-<!-- GUARDADOS -->
 <section id="savedView" class="view">
- <div class="section-head"><h2>Mis guardados</h2></div>
- <div class="grid" id="savedGrid"><div class="empty">Todavía no has guardado productos.</div></div>
+ <h2>Guardados</h2>
+ <div class="grid section" id="savedGrid"></div>
 </section>
 
-<!-- CARRITO -->
 <section id="cartView" class="view">
- <div class="section-head"><h2>Mi carrito</h2></div>
+ <h2>Mi carrito</h2>
  <div id="cartItems" class="panel">Tu carrito está vacío.</div>
  <div class="panel">
   <div class="row"><b>Total estimado</b><strong class="price" id="cartTotal">$0.00</strong></div>
-  <p class="tiny">En esta fase puedes preparar una consulta del pedido. La compra y el pago se coordinan directamente con cada vendedor.</p>
-  <button class="btn primary" onclick="sendCart()">Consultar pedido por WhatsApp</button>
+  <p class="tiny">El pago y la entrega se coordinan directamente con cada vendedor.</p>
+  <button class="btn primary" onclick="sendCart()">Consultar por WhatsApp</button>
  </div>
 </section>
 
-<!-- CUENTA -->
 <section id="accountView" class="view">
  <div class="section-head">
-  <div><div class="eyebrow">Tu espacio</div><h2>Cuenta y negocio</h2></div>
-  <button class="btn small" onclick="openAuth('login')" id="loginBtn">Iniciar sesión</button>
+  <div><div class="eyebrow">Tu espacio</div><h2>Mi cuenta</h2></div>
+  <button class="btn small" id="loginBtn" onclick="openAuth('login')">Iniciar sesión</button>
  </div>
 
  <div class="panel" id="accountSummary">
-  <p class="muted">Inicia sesión para administrar tu negocio o crea una cuenta gratis.</p>
-  <div class="actions">
-   <button class="btn primary" onclick="openAuth('signup')">Crear cuenta</button>
-   <button class="btn" onclick="openAuth('login')">Entrar</button>
-  </div>
+  <p class="muted">Crea tu cuenta gratis o inicia sesión.</p>
+  <button class="btn primary" onclick="openAuth('signup')">Crear cuenta</button>
  </div>
 
- <!-- PANEL VENDEDOR -->
  <div class="panel hide" id="sellerPanel">
-  <div class="row"><h2>Panel de vendedor</h2><span class="status">MI NEGOCIO</span></div>
-  <div class="modulegrid">
-   <button class="module" onclick="sellerSection('products')">📦<b>Productos</b><small>Publicar y administrar productos</small></button>
-   <button class="module" onclick="sellerSection('store')">🏪<b>Mi tienda</b><small>Datos básicos de tu negocio</small></button>
-   <button class="module" onclick="sellerSection('catalogs')">🗂️<b>Catálogos</b><small>Espacios de catálogo</small></button>
-   <button class="module" onclick="sellerSection('featured')">⭐<b>Destacados</b><small>Selecciona hasta cinco productos</small></button>
-   <button class="module" onclick="sellerSection('orders')">🛍️<b>Pedidos</b><small>Gestión de pedidos</small></button>
-   <button class="module" onclick="sellerSection('pro')">👑<b>Plan PRO</b><small>Prueba y suscripción</small></button>
+  <div class="row">
+   <h2>Panel de vendedor</h2>
+   <span class="status">MI NEGOCIO</span>
+  </div>
+  <p class="tiny">Tu panel está habilitado. Primero crea tu tienda para activar las herramientas de publicación.</p>
+
+  <div class="notice" id="sellerNotice">
+   Todavía no tienes una tienda. Usa el formulario de abajo para crearla.
+  </div>
+
+  <div class="stats section" id="sellerStats">
+   <div class="stat"><strong>25</strong><span>Espacios FREE</span></div>
+   <div class="stat"><strong>5</strong><span>Fotos por semana FREE</span></div>
+   <div class="stat"><strong>5</strong><span>Destacados permitidos</span></div>
+   <div class="stat"><strong>$3</strong><span>PRO mensual</span></div>
+  </div>
+
+  <div class="modulegrid section">
+   <button class="module" onclick="sellerSection('products')">📦<b>Productos</b><small>Publicar y administrar</small></button>
+   <button class="module" onclick="sellerSection('store')">🏪<b>Mi tienda</b><small>Datos del negocio</small></button>
+   <button class="module" onclick="sellerSection('catalogs')">🗂️<b>Catálogos</b><small>Espacios FREE y PRO</small></button>
+   <button class="module" onclick="sellerSection('featured')">⭐<b>Destacados</b><small>Hasta cinco productos</small></button>
+   <button class="module" onclick="sellerSection('orders')">🛍️<b>Pedidos</b><small>Pedidos de clientes</small></button>
+   <button class="module" onclick="sellerSection('pro')">👑<b>Plan PRO</b><small>$3 al mes · 7 días de prueba</small></button>
    <button class="module" onclick="sellerSection('referrals')">🤝<b>Invita y gana</b><small>Programa de referidos</small></button>
   </div>
+
   <div id="sellerDetail" class="panel hide"></div>
  </div>
 
- <!-- PANEL PROPIETARIO -->
- <div class="panel hide" id="ownerPanel">
-  <div class="row"><h2>Centro de propietario</h2><span class="status">ACCESO PRIVADO</span></div>
-  <div class="notice">Este panel solo aparece cuando Supabase reconoce el rol owner de esta cuenta. Las vistas de demostración no modifican usuarios, tiendas ni pagos reales.</div>
-  <div class="stats">
-   <div class="stat"><strong id="ownerStores">—</strong><span>Tiendas cargadas</span></div>
-   <div class="stat"><strong id="ownerProducts">—</strong><span>Productos cargados</span></div>
-   <div class="stat"><strong>—</strong><span>Compradores registrados*</span></div>
-   <div class="stat"><strong>—</strong><span>Vendedores activos*</span></div>
-  </div>
-  <p class="tiny">*Las estadísticas globales requieren funciones seguras del servidor. No se inventan cifras.</p>
+ <div class="panel hide" id="createStorePanel">
+  <h2>Crear mi tienda</h2>
+  <p class="tiny">Registra tu emprendimiento en CMAARKET.</p>
 
-  <div class="modulegrid">
-   <button class="module" onclick="ownerSection('stats')">📊<b>Estadísticas</b><small>Actividad y crecimiento</small></button>
-   <button class="module" onclick="ownerSection('users')">👥<b>Usuarios y roles</b><small>Compradores, vendedores y equipo</small></button>
-   <button class="module" onclick="ownerSection('stores')">🏪<b>Tiendas</b><small>Revisión y administración</small></button>
+  <div class="field">
+   <label>Nombre del negocio</label>
+   <input id="storeName" maxlength="70" placeholder="Ej. Boutique Ana">
+  </div>
+  <div class="field">
+   <label>Nombre corto para el enlace</label>
+   <input id="storeSlug" maxlength="60" placeholder="boutique-ana">
+  </div>
+  <div class="field">
+   <label>Descripción</label>
+   <textarea id="storeDescription" maxlength="500" placeholder="¿Qué ofrece tu negocio?"></textarea>
+  </div>
+  <div class="formgrid">
+   <div class="field">
+    <label>Categoría</label>
+    <select id="storeCategory">
+     <option>Ropa</option><option>Zapatos</option><option>Comida</option>
+     <option>Accesorios</option><option>Belleza</option><option>Otros</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>Municipio / ciudad</label>
+    <input id="storeCity" placeholder="Santa Ana">
+   </div>
+  </div>
+  <div class="field">
+   <label>WhatsApp con código de país</label>
+   <input id="storeWhatsapp" placeholder="503XXXXXXXX">
+  </div>
+  <button class="btn primary" id="createStoreBtn" onclick="createStore()">Crear mi tienda</button>
+ </div>
+
+ <div class="panel hide" id="ownerPanel">
+  <h2>Panel privado del propietario</h2>
+  <div class="notice">Tu cuenta necesita el rol owner asignado de forma segura desde el servidor. El registro público no concede este permiso.</div>
+  <div class="modulegrid section">
+   <button class="module" onclick="ownerSection('stats')">📊<b>Estadísticas</b><small>Actividad del mercado</small></button>
+   <button class="module" onclick="ownerSection('users')">👥<b>Usuarios y equipo</b><small>Roles y permisos</small></button>
+   <button class="module" onclick="ownerSection('stores')">🏪<b>Tiendas</b><small>Revisión y suspensión</small></button>
    <button class="module" onclick="ownerSection('moderation')">🛡️<b>Moderación</b><small>Productos y reportes</small></button>
-   <button class="module" onclick="ownerSection('payments')">💳<b>Planes y pagos</b><small>PRO, renovaciones y cobros</small></button>
-   <button class="module" onclick="ownerSection('riders')">🛵<b>Riders y entregas</b><small>Solicitudes, tarifas y entregas</small></button>
-   <button class="module" onclick="ownerSection('referrals')">🎁<b>Referidos</b><small>Seguimiento de recompensas</small></button>
-   <button class="module" onclick="ownerSection('campaigns')">🎄<b>Campañas</b><small>Temporadas y diseños globales</small></button>
-   <button class="module" onclick="ownerSection('preview')">👁️<b>Vista previa</b><small>Probar como comprador o vendedor</small></button>
-   <button class="module" onclick="ownerSection('security')">🔐<b>Seguridad</b><small>Personal, permisos y auditoría</small></button>
-   <button class="module" onclick="ownerSection('settings')">⚙️<b>Configuración</b><small>Reglas generales del mercado</small></button>
+   <button class="module" onclick="ownerSection('payments')">💳<b>Planes y pagos</b><small>PRO y renovaciones</small></button>
+   <button class="module" onclick="ownerSection('riders')">🛵<b>Riders y entregas</b><small>Solicitudes y tarifas</small></button>
+   <button class="module" onclick="ownerSection('referrals')">🎁<b>Referidos</b><small>Recompensas</small></button>
+   <button class="module" onclick="ownerSection('campaigns')">🎄<b>Campañas</b><small>Temporadas y diseños</small></button>
+   <button class="module" onclick="openDemo()">👁️<b>Vista previa</b><small>Comprador, vendedor y tiendas</small></button>
+   <button class="module" onclick="ownerSection('security')">🔐<b>Seguridad</b><small>Permisos y auditoría</small></button>
   </div>
   <div id="ownerDetail" class="panel hide"></div>
  </div>
 
  <div class="panel">
-  <button class="btn ghost" onclick="signOut()" id="logoutBtn" disabled>Cerrar sesión</button>
+  <button class="btn ghost" id="logoutBtn" onclick="signOut()" disabled>Cerrar sesión</button>
  </div>
 </section>
+
+<section id="demoView" class="view">
+ <div class="row">
+  <div><div class="eyebrow">Modo de prueba</div><h2>Explora CMAARKET</h2></div>
+  <button class="btn small" onclick="showView('homeView')">Volver</button>
+ </div>
+ <div class="demo-banner">DEMOSTRACIÓN · DATOS FICTICIOS · NO MODIFICA CUENTAS NI PRODUCTOS REALES</div>
+ <div class="actions">
+  <button class="btn primary" onclick="demoPreview('buyer')">Como comprador</button>
+  <button class="btn" onclick="demoPreview('seller')">Como vendedor</button>
+  <button class="btn gold" onclick="demoPreview('owner')">Panel propietario</button>
+  <button class="btn" onclick="demoPreview('design')">Diseños de tiendas</button>
+ </div>
+ <div id="demoArea" class="section"></div>
+</section>
+
 </main>
 </div>
 
@@ -226,590 +297,467 @@ textarea{min-height:75px}
  <button class="navbtn" data-view="accountView" onclick="showView('accountView')"><b>☻</b>Cuenta</button>
 </nav>
 
-<!-- VENTANA DE AUTENTICACIÓN -->
 <div class="modal" id="authModal">
  <div class="modalbox">
-  <div class="row"><h2 id="authTitle">Iniciar sesión</h2><button class="btn small" onclick="closeAuth()">✕</button></div>
-  <div class="field"><label>Correo electrónico</label><input id="authEmail" type="email" autocomplete="email" placeholder="tu@correo.com"></div>
-  <div class="field"><label>Contraseña</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres"></div>
-  <div class="field hide" id="authNameField"><label>Nombre de tu negocio (opcional)</label><input id="authName" placeholder="Mi emprendimiento"></div>
+  <div class="row"><h2 id="authTitle">Crear cuenta</h2><button class="btn small" onclick="closeAuth()">✕</button></div>
+  <div class="field"><label>Correo electrónico</label><input id="authEmail" type="email" autocomplete="email"></div>
+  <div class="field"><label>Contraseña</label><input id="authPassword" type="password" autocomplete="new-password"></div>
   <div class="actions">
-   <button class="btn primary" id="authSubmit" onclick="submitAuth()">Entrar</button>
-   <button class="btn ghost" id="authSwitch" onclick="switchAuth()">Crear cuenta</button>
+   <button class="btn primary" id="authSubmit" onclick="submitAuth()">Crear cuenta</button>
+   <button class="btn ghost" id="authSwitch" onclick="switchAuth()">Ya tengo cuenta</button>
   </div>
-  <p class="tiny" id="authMessage">Usa tu correo y contraseña.</p>
+  <p class="tiny" id="authMessage">El registro está abierto. Crea tu cuenta para entrar al panel.</p>
  </div>
 </div>
-
 <div class="toast hide" id="toast"></div>
 
 <script>
-/* =====================================
-   CONEXIÓN SUPABASE CMAARKET
-===================================== */
-const SUPABASE_URL = "https://wfmdcprisxisbiljukyi.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_9OW7g1CdsF-h1XPzk1dZbg_bySK5yUt";
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const SUPABASE_URL="https://wfmdcprisxisbiljukyi.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_9OW7g1CdsF-h1XPzk1dZbg_bySK5yUt";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
-let sessionUser = null;
-let userRole = "buyer";
-let stores = [];
-let products = [];
-let currentFilter = "Todas";
-let authMode = "login";
+let sessionUser=null,userRole="buyer",stores=[],products=[],myStore=null;
+let currentFilter="Todas",authMode="signup";
+let cart=JSON.parse(localStorage.getItem("cma_cart")||"[]");
+let saved=JSON.parse(localStorage.getItem("cma_saved")||"[]");
 
-let cart = JSON.parse(localStorage.getItem("cma_cart") || "[]");
-let saved = JSON.parse(localStorage.getItem("cma_saved") || "[]");
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
-
-function toast(message){
- const t=$("toast");
- t.textContent=message;
- t.classList.remove("hide");
- setTimeout(()=>t.classList.add("hide"),3000);
+function toast(msg){
+ const t=$("toast");t.textContent=msg;t.classList.remove("hide");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.classList.add("hide"),3200);
 }
-
-function escapeHtml(value){
- return String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
-
 function showView(id){
  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
  $(id).classList.add("active");
- document.querySelectorAll(".navbtn").forEach(b=>{
-  b.classList.toggle("active",b.dataset.view===id);
- });
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===id));
  if(id==="savedView")renderSaved();
  if(id==="cartView")renderCart();
+ if(id==="accountView")updateAccount();
 }
-
-/* =====================================
-   AUTENTICACIÓN
-===================================== */
 function openAuth(mode){
  authMode=mode;
  $("authModal").classList.add("open");
  paintAuth();
 }
-function closeAuth(){
- $("authModal").classList.remove("open");
-}
+function closeAuth(){$("authModal").classList.remove("open")}
 function switchAuth(){
  authMode=authMode==="login"?"signup":"login";
  paintAuth();
 }
 function paintAuth(){
- $("authTitle").textContent=authMode==="login"?"Iniciar sesión":"Crear cuenta";
- $("authSubmit").textContent=authMode==="login"?"Entrar":"Registrarme";
+ $("authTitle").textContent=authMode==="login"?"Iniciar sesión":"Crear cuenta gratis";
+ $("authSubmit").textContent=authMode==="login"?"Entrar":"Crear cuenta";
  $("authSwitch").textContent=authMode==="login"?"Crear cuenta":"Ya tengo cuenta";
- $("authNameField").classList.toggle("hide",authMode==="login");
- $("authMessage").textContent=authMode==="login"
-  ?"Entra para administrar tu negocio."
-  :"Crea tu cuenta. Si la confirmación por correo está activa en Supabase, tendrás que completar ese paso.";
+ $("authMessage").textContent=authMode==="login"?
+ "Entra a tu cuenta CMAARKET.":
+ "El registro está abierto. Crea tu cuenta para entrar al panel.";
 }
 
 async function submitAuth(){
  const email=$("authEmail").value.trim();
  const password=$("authPassword").value;
- if(!email||!password){toast("Escribe correo y contraseña.");return}
- const btn=$("authSubmit");
- btn.disabled=true;
+ if(!email||password.length<6){
+  toast("Escribe un correo y una contraseña de al menos 6 caracteres.");
+  return;
+ }
+ const b=$("authSubmit");b.disabled=true;
  try{
-  let result;
+  let r;
   if(authMode==="signup"){
-   result=await sb.auth.signUp({
-    email,password,
-    options:{data:{business_name:$("authName").value.trim()}}
-   });
+   r=await sb.auth.signUp({email,password});
   }else{
-   result=await sb.auth.signInWithPassword({email,password});
+   r=await sb.auth.signInWithPassword({email,password});
   }
-  if(result.error)throw result.error;
-  if(authMode==="signup"&&!result.data.session){
-   toast("Cuenta creada. Revisa la configuración de confirmación de correo en Supabase.");
-  }else{
-   toast(authMode==="signup"?"Cuenta creada.":"Sesión iniciada.");
-   closeAuth();
-   await loadSession();
+  if(r.error)throw r.error;
+
+  if(authMode==="signup"&&!r.data.session){
+   toast("Cuenta creada. Supabase todavía exige confirmar el correo para entrar.");
+   $("authMessage").textContent="La cuenta fue creada, pero debes confirmar el correo porque esa opción sigue activa en Supabase.";
+   return;
   }
- }catch(error){
-  toast(error.message||"No se pudo completar la operación.");
+  closeAuth();
+  await loadSession();
+  toast(authMode==="signup"?"¡Cuenta creada! Ya puedes entrar a tu panel.":"Sesión iniciada.");
+  showView("accountView");
+ }catch(e){
+  toast(e.message||"No se pudo completar el registro.");
  }finally{
-  btn.disabled=false;
+  b.disabled=false;
  }
 }
 
 async function signOut(){
- await sb.auth.signOut();
- sessionUser=null;
- userRole="buyer";
- updateAccount();
- toast("Sesión cerrada.");
+ const r=await sb.auth.signOut();
+ if(r.error){toast(r.error.message);return;}
+ sessionUser=null;myStore=null;userRole="buyer";
+ updateAccount();toast("Sesión cerrada.");
 }
 
 async function loadSession(){
- const {data}=await sb.auth.getSession();
+ const {data,error}=await sb.auth.getSession();
+ if(error)console.warn(error);
  sessionUser=data.session?.user||null;
- userRole="buyer";
+ myStore=null;userRole="buyer";
 
  if(sessionUser){
-  const {data:profile,error}=await sb
-   .from("user_profiles")
-   .select("role")
-   .eq("id",sessionUser.id)
-   .maybeSingle();
+  const p=await sb.from("user_profiles").select("role").eq("id",sessionUser.id).maybeSingle();
+  if(!p.error&&p.data?.role)userRole=p.data.role;
 
-  if(!error&&profile?.role)userRole=profile.role;
+  const s=await sb.from("stores")
+   .select("id,owner_id,name,slug,description,category,city,whatsapp")
+   .eq("owner_id",sessionUser.id).limit(1).maybeSingle();
+
+  if(!s.error)myStore=s.data||null;
  }
  updateAccount();
 }
 
 function updateAccount(){
  const logged=!!sessionUser;
-
  $("loginBtn").classList.toggle("hide",logged);
  $("logoutBtn").disabled=!logged;
 
- if(logged){
-  $("accountSummary").innerHTML=`
-   <b>Sesión iniciada</b>
-   <p class="tiny">${escapeHtml(sessionUser.email||"Cuenta CMAARKET")}</p>
-   <span class="status">${escapeHtml(userRole.toUpperCase())}</span>`;
- }else{
-  $("accountSummary").innerHTML=`
-   <p class="muted">Inicia sesión para administrar tu negocio o crea una cuenta gratis.</p>
-   <div class="actions">
-    <button class="btn primary" onclick="openAuth('signup')">Crear cuenta</button>
-    <button class="btn" onclick="openAuth('login')">Entrar</button>
-   </div>`;
- }
+ $("accountSummary").innerHTML=logged?
+ `<b>Sesión iniciada</b><p class="tiny">${esc(sessionUser.email||"Cuenta CMAARKET")}</p><span class="tiny">${myStore?"Tienda creada":"Todavía no tienes tienda"}</span>`:
+ `<p class="muted">Crea tu cuenta gratis o inicia sesión.</p>
+ <button class="btn primary" onclick="openAuth('signup')">Crear cuenta</button>
+ <button class="btn" onclick="openAuth('login')">Entrar</button>`;
 
- const sellerRoles=["seller","owner","admin","moderator"];
- $("sellerPanel").classList.toggle("hide",!logged||!sellerRoles.includes(userRole));
+ $("sellerPanel").classList.toggle("hide",!logged);
+ $("createStorePanel").classList.toggle("hide",!logged||!!myStore);
  $("ownerPanel").classList.toggle("hide",!logged||userRole!=="owner");
 
- if(userRole==="owner"){
-  $("ownerStores").textContent=stores.length;
-  $("ownerProducts").textContent=products.length;
+ if(logged){
+  $("sellerNotice").textContent=myStore?
+   "Tu tienda está conectada. Ya puedes administrar los productos.":
+   "Tu panel está habilitado. Crea tu tienda para activar la publicación de productos.";
  }
 }
 
-/* =====================================
-   CARGA DE TIENDAS Y PRODUCTOS
-===================================== */
+function makeSlug(s){
+ return s.toLowerCase().normalize("NFD")
+ .replace(/[\u0300-\u036f]/g,"")
+ .replace(/[^a-z0-9]+/g,"-")
+ .replace(/^-|-$/g,"").slice(0,55);
+}
+
+async function createStore(){
+ if(!sessionUser){toast("Primero inicia sesión.");return;}
+
+ const name=$("storeName").value.trim();
+ const slug=makeSlug($("storeSlug").value.trim()||name);
+ const description=$("storeDescription").value.trim();
+ const category=$("storeCategory").value;
+ const city=$("storeCity").value.trim();
+ const whatsapp=$("storeWhatsapp").value.replace(/\D/g,"");
+
+ if(!name||!slug||!city){
+  toast("Completa nombre, enlace y ciudad.");
+  return;
+ }
+
+ const b=$("createStoreBtn");b.disabled=true;
+ try{
+  const check=await sb.from("stores").select("id").eq("slug",slug).maybeSingle();
+  if(check.error)throw check.error;
+  if(check.data){toast("Ese enlace ya está ocupado. Prueba otro.");return;}
+
+  const r=await sb.from("stores").insert({
+   owner_id:sessionUser.id,
+   name,slug,
+   description:description||null,
+   category,city,
+   whatsapp:whatsapp||null
+  }).select("id,owner_id,name,slug,description,category,city,whatsapp").single();
+
+  if(r.error)throw r.error;
+  myStore=r.data;
+  stores.unshift(myStore);
+  updateAccount();renderStores();
+  toast("¡Tu tienda fue creada!");
+ }catch(e){
+  console.error(e);
+  toast("No se pudo crear la tienda: "+(e.message||"Revisa los permisos de Supabase."));
+ }finally{
+  b.disabled=false;
+ }
+}
+
 async function loadData(){
  try{
-  const [storeResult,productResult]=await Promise.all([
-   sb.from("stores")
-    .select("id,owner_id,name,slug,description,category,city,whatsapp")
-    .order("created_at",{ascending:false})
-    .limit(100),
-
-   sb.from("products")
-    .select("id,store_id,name,description,price,category,image_url,is_active,created_at")
-    .eq("is_active",true)
-    .order("created_at",{ascending:false})
-    .limit(100)
+  const [s,p]=await Promise.all([
+   sb.from("stores").select("id,owner_id,name,slug,description,category,city,whatsapp").order("created_at",{ascending:false}).limit(150),
+   sb.from("products").select("id,store_id,name,description,price,category,image_url,is_active,created_at").eq("is_active",true).order("created_at",{ascending:false}).limit(200)
   ]);
-
-  if(storeResult.error)throw storeResult.error;
-  if(productResult.error)throw productResult.error;
-
-  stores=storeResult.data||[];
-  products=productResult.data||[];
-
-  $("connection").textContent="CONECTADO";
-  $("connection").style.color="#4cc38a";
-
-  renderProducts();
-  renderStores();
-
-  if(userRole==="owner"){
-   $("ownerStores").textContent=stores.length;
-   $("ownerProducts").textContent=products.length;
-  }
- }catch(error){
-  $("connection").textContent="SIN DATOS";
-  $("connection").style.color="#e7a5a5";
-  $("productGrid").innerHTML='<div class="empty">No se pudieron cargar los productos. Verifica la conexión y las políticas públicas de Supabase.</div>';
-  $("storeGrid").innerHTML='<div class="empty">No hay tiendas disponibles o falta conexión.</div>';
-  console.error(error);
+  if(s.error)throw s.error;
+  if(p.error)throw p.error;
+  stores=s.data||[];
+  products=p.data||[];
+  renderProducts();renderStores();
+ }catch(e){
+  console.error(e);
+  $("productGrid").innerHTML='<div class="empty">No pudimos cargar los productos. Revisaremos la conexión y los permisos.</div>';
+  $("storeGrid").innerHTML='<div class="empty">No se pudieron cargar las tiendas.</div>';
  }
 }
 
-function productCard(product){
- const store=stores.find(s=>s.id===product.store_id);
- const picture=product.image_url
-  ?`<img src="${escapeHtml(product.image_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`
-  :"✦";
-
- return `
- <article class="card">
-  <div class="photo">${picture}</div>
-  <div class="cardbody">
-   <h3>${escapeHtml(product.name)}</h3>
-   <div class="price">$${Number(product.price||0).toFixed(2)}</div>
-   <div class="storeline">${escapeHtml(store?.name||"Tienda CMAARKET")}</div>
-   <div class="actions" style="margin-top:10px">
-    <button class="btn small" onclick="addCart('${product.id}')">Añadir</button>
-    <button class="btn small ghost" onclick="toggleSaved('${product.id}')">♡</button>
-   </div>
-  </div>
- </article>`;
+function productCard(p){
+ const st=stores.find(x=>x.id===p.store_id);
+ const pic=p.image_url?
+ `<img src="${esc(p.image_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:"✦";
+ return `<article class="card">
+ <div class="photo">${pic}</div>
+ <div class="cardbody">
+ <h3>${esc(p.name)}</h3>
+ <div class="price">$${Number(p.price||0).toFixed(2)}</div>
+ <div class="storeline">${esc(st?.name||"Tienda CMAARKET")}</div>
+ <div class="actions" style="margin-top:10px">
+ <button class="btn small" onclick="addCart('${p.id}')">Añadir</button>
+ <button class="btn small ghost" onclick="toggleSaved('${p.id}')">♡</button>
+ </div></div></article>`;
 }
 
 function renderProducts(){
- const list=products.filter(p=>currentFilter==="Todas"||p.category===currentFilter);
- $("productGrid").innerHTML=list.length
-  ?list.map(productCard).join("")
-  :'<div class="empty">Todavía no hay productos publicados en esta categoría.</div>';
- $("productCount").textContent=`${list.length} productos`;
+ const q=($("searchBox")?.value||"").trim().toLowerCase();
+ const list=products.filter(p=>
+  (currentFilter==="Todas"||p.category===currentFilter)&&
+  (!q||(p.name+" "+(p.description||"")).toLowerCase().includes(q))
+ );
+ $("productGrid").innerHTML=list.length?
+  list.map(productCard).join(""):
+  '<div class="empty">No encontramos productos. Prueba otra búsqueda o categoría.</div>';
+ $("productCount").textContent=list.length+" productos";
 }
 
 function renderStores(){
- $("storeGrid").innerHTML=stores.length
-  ?stores.map(store=>`
-   <article class="card">
-    <div class="photo">🏪</div>
-    <div class="cardbody">
-     <h3>${escapeHtml(store.name)}</h3>
-     <div class="storeline">${escapeHtml(store.category||"Emprendimiento")} · ${escapeHtml(store.city||"El Salvador")}</div>
-     <p class="tiny">${escapeHtml(store.description||"Conoce este negocio.")}</p>
-     <button class="btn small" onclick="viewStore('${store.id}')">Ver tienda</button>
-    </div>
-   </article>`).join("")
-  :'<div class="empty">Aún no hay tiendas publicadas. ¡Tu negocio puede ser uno de los primeros!</div>';
-}
-
-function filterCategory(category,element){
- currentFilter=category;
- document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
- element.classList.add("active");
- renderProducts();
+ $("storeGrid").innerHTML=stores.length?
+ stores.map(s=>`<article class="card">
+ <div class="photo">🏪</div>
+ <div class="cardbody">
+ <h3>${esc(s.name)}</h3>
+ <div class="storeline">${esc(s.category||"Emprendimiento")} · ${esc(s.city||"El Salvador")}</div>
+ <p class="tiny">${esc(s.description||"Conoce este negocio.")}</p>
+ <button class="btn small" onclick="viewStore('${s.id}')">Ver tienda</button>
+ </div></article>`).join(""):
+ '<div class="empty">Aún no hay tiendas publicadas. ¡Tu negocio puede ser uno de los primeros!</div>';
 }
 
 function viewStore(id){
- const store=stores.find(s=>s.id===id);
- if(!store)return;
+ const s=stores.find(x=>x.id===id);if(!s)return;
  const list=products.filter(p=>p.store_id===id);
-
- $("storeGrid").innerHTML=`
- <div class="panel" style="grid-column:1/-1">
-  <button class="btn small" onclick="renderStores()">← Volver a tiendas</button>
-  <div class="store-preview" style="margin-top:12px">
-   <div class="eyebrow">Tienda CMAARKET</div>
-   <h2>${escapeHtml(store.name)}</h2>
-   <p class="muted">${escapeHtml(store.description||"")}</p>
-   <span class="tiny">${escapeHtml(store.city||"El Salvador")}</span>
-  </div>
-  <div class="grid" style="margin-top:12px">
-   ${list.length?list.map(productCard).join(""):'<div class="empty">Esta tienda aún no tiene productos activos.</div>'}
-  </div>
- </div>`;
+ $("storeGrid").innerHTML=`<div class="panel" style="grid-column:1/-1">
+ <button class="btn small" onclick="renderStores()">← Volver</button>
+ <div class="store-preview" style="margin-top:12px">
+ <div class="eyebrow">Tienda CMAARKET</div>
+ <h2>${esc(s.name)}</h2>
+ <p class="muted">${esc(s.description||"")}</p>
+ <span class="tiny">${esc(s.city||"El Salvador")}</span>
+ </div>
+ <div class="grid" style="margin-top:12px">
+ ${list.length?list.map(productCard).join(""):'<div class="empty">Esta tienda aún no tiene productos activos.</div>'}
+ </div></div>`;
+ showView("storesView");
 }
 
-/* =====================================
-   GUARDADOS Y CARRITO
-===================================== */
+function filterCategory(c,el){
+ currentFilter=c;
+ document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");renderProducts();
+}
+
 function toggleSaved(id){
  saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
  localStorage.setItem("cma_saved",JSON.stringify(saved));
  toast(saved.includes(id)?"Producto guardado.":"Producto quitado.");
+ renderSaved();
 }
-
 function renderSaved(){
- const list=products.filter(p=>saved.includes(p.id));
- $("savedGrid").innerHTML=list.length
-  ?list.map(productCard).join("")
-  :'<div class="empty">Todavía no has guardado productos.</div>';
+ const a=products.filter(p=>saved.includes(p.id));
+ $("savedGrid").innerHTML=a.length?a.map(productCard).join(""):'<div class="empty">Todavía no has guardado productos.</div>';
 }
 
 function addCart(id){
- const product=products.find(p=>p.id===id);
- if(!product)return;
-
+ const p=products.find(x=>x.id===id);if(!p)return;
  const old=cart.find(x=>x.id===id);
- if(old)old.qty++;
- else cart.push({
-  id:product.id,
-  name:product.name,
-  price:Number(product.price),
-  store_id:product.store_id,
-  qty:1
- });
-
+ if(old)old.qty++;else cart.push({id:p.id,name:p.name,price:Number(p.price),store_id:p.store_id,qty:1});
  localStorage.setItem("cma_cart",JSON.stringify(cart));
  toast("Añadido al carrito.");
 }
-
 function renderCart(){
  if(!cart.length){
   $("cartItems").textContent="Tu carrito está vacío.";
-  $("cartTotal").textContent="$0.00";
-  return;
+  $("cartTotal").textContent="$0.00";return;
  }
-
- $("cartItems").innerHTML=cart.map((item,index)=>`
-  <div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">
-   <div>
-    <b>${escapeHtml(item.name)}</b>
-    <div class="tiny">${item.qty} × $${item.price.toFixed(2)}</div>
-   </div>
-   <button class="btn small" onclick="removeCart(${index})">Quitar</button>
-  </div>`).join("");
-
- const total=cart.reduce((sum,item)=>sum+item.price*item.qty,0);
- $("cartTotal").textContent="$"+total.toFixed(2);
+ $("cartItems").innerHTML=cart.map((x,i)=>`
+ <div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)">
+ <div><b>${esc(x.name)}</b><div class="tiny">${x.qty} × $${Number(x.price).toFixed(2)}</div></div>
+ <button class="btn small" onclick="removeCart(${i})">Quitar</button>
+ </div>`).join("");
+ $("cartTotal").textContent="$"+cart.reduce((n,x)=>n+x.price*x.qty,0).toFixed(2);
 }
-
-function removeCart(index){
- cart.splice(index,1);
- localStorage.setItem("cma_cart",JSON.stringify(cart));
- renderCart();
+function removeCart(i){
+ cart.splice(i,1);localStorage.setItem("cma_cart",JSON.stringify(cart));renderCart();
 }
-
 function sendCart(){
- if(!cart.length){toast("Tu carrito está vacío.");return}
-
- const groups={};
- cart.forEach(item=>{
-  if(!groups[item.store_id])groups[item.store_id]=[];
-  groups[item.store_id].push(item);
- });
-
- const ids=Object.keys(groups);
- if(ids.length>1){
-  toast("Hay productos de varias tiendas. Consulta cada tienda por separado.");
-  return;
- }
-
- const store=stores.find(s=>s.id===ids[0]);
- if(!store?.whatsapp){
-  toast("Esta tienda todavía no tiene WhatsApp configurado.");
-  return;
- }
-
- const lines=groups[ids[0]].map(item=>
-  `• ${item.name} x${item.qty} - $${(item.price*item.qty).toFixed(2)}`
- ).join("\n");
-
- const message=encodeURIComponent("Hola, vi tu tienda en CMAARKET y quisiera consultar este pedido:\n"+lines);
- window.open("https://wa.me/"+store.whatsapp.replace(/\D/g,"")+"?text="+message,"_blank");
+ if(!cart.length){toast("Tu carrito está vacío.");return;}
+ const ids=[...new Set(cart.map(x=>x.store_id))];
+ if(ids.length!==1){toast("Consulta cada tienda por separado.");return;}
+ const st=stores.find(x=>x.id===ids[0]);
+ if(!st?.whatsapp){toast("Esta tienda no tiene WhatsApp configurado.");return;}
+ const lines=cart.map(x=>`• ${x.name} x${x.qty} - $${(x.price*x.qty).toFixed(2)}`).join("\n");
+ window.open("https://wa.me/"+st.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent("Hola, vi tu tienda en CMAARKET:\n"+lines),"_blank");
 }
 
-/* =====================================
-   PANEL DEL VENDEDOR
-===================================== */
 function sellerSection(key){
- const box=$("sellerDetail");
- box.classList.remove("hide");
+ const b=$("sellerDetail");
+ b.classList.remove("hide");
+
+ if(!myStore){
+  b.innerHTML='<div class="notice">Primero crea tu tienda con el formulario que aparece arriba. Después podrás administrar productos y catálogos.</div>';
+  return;
+ }
 
  if(key==="products"){
-  box.innerHTML=`
-   <h3>Publicar producto</h3>
-   <div class="formgrid">
-    <div class="field"><label>Nombre</label><input id="newPName"></div>
-    <div class="field"><label>Precio ($)</label><input id="newPPrice" type="number" min="0" step=".01"></div>
-    <div class="field"><label>Categoría</label>
-     <select id="newPCat">
-      <option>Ropa</option><option>Zapatos</option><option>Comida</option>
-      <option>Accesorios</option><option>Belleza</option><option>Otros</option>
-     </select>
-    </div>
-    <div class="field"><label>URL de imagen (opcional)</label><input id="newPImage" type="url"></div>
-    <div class="field full"><label>Descripción</label><textarea id="newPDesc"></textarea></div>
-   </div>
-   <button class="btn primary" onclick="createProduct()">Publicar producto</button>
-   <p class="tiny">La imagen debe estar alojada en una URL pública. La carga directa de fotos y los límites FREE/PRO se incorporarán con almacenamiento y validación del servidor.</p>`;
+  b.innerHTML=`
+  <h3>Publicar producto</h3>
+  <div class="formgrid">
+   <div class="field"><label>Nombre</label><input id="newPName"></div>
+   <div class="field"><label>Precio ($)</label><input id="newPPrice" type="number" min="0.01" step=".01"></div>
+   <div class="field"><label>Categoría</label><select id="newPCat"><option>Ropa</option><option>Zapatos</option><option>Comida</option><option>Accesorios</option><option>Belleza</option><option>Otros</option></select></div>
+   <div class="field"><label>URL de imagen</label><input id="newPImage" type="url"></div>
+   <div class="field full"><label>Descripción</label><textarea id="newPDesc"></textarea></div>
+  </div>
+  <button class="btn primary" onclick="createProduct()">Publicar producto</button>
+  <p class="tiny">Por ahora se admite una URL pública de imagen. La carga de archivos y los límites semanales requieren configurar Storage y validaciones del servidor.</p>`;
   return;
  }
 
  if(key==="store"){
-  box.innerHTML=`
-   <h3>Mi tienda</h3>
-   <p class="muted">En esta fase puedes revisar los datos existentes. La edición completa y personalización PRO se activarán con la migración segura.</p>
-   <button class="btn" onclick="toast('La edición de tienda se habilitará en la siguiente fase.')">Editar datos</button>`;
+  b.innerHTML=`<h3>Mi tienda</h3>
+  <p><b>${esc(myStore.name)}</b></p>
+  <p class="tiny">${esc(myStore.description||"Sin descripción")} · ${esc(myStore.city||"")}</p>
+  <p class="tiny">Enlace: ${esc(myStore.slug)}</p>`;
   return;
  }
 
- const labels={
-  catalogs:"Catálogos",
-  featured:"Productos destacados",
-  orders:"Pedidos",
-  pro:"Plan PRO",
-  referrals:"Invita y gana"
- };
-
- box.innerHTML=`
-  <h3>${labels[key]}</h3>
-  <div class="notice">
-   Este módulo está definido en el diseño de CMAARKET 2.0, pero todavía requiere tablas y validaciones seguras del servidor. No se simularán pagos, referidos, pedidos ni beneficios PRO como si fueran reales.
-  </div>`;
+ const labels={catalogs:"Catálogos",featured:"Destacados",orders:"Pedidos",pro:"Plan PRO",referrals:"Invita y gana"};
+ b.innerHTML=`<h3>${labels[key]}</h3><div class="notice">Apartado preparado para revisión visual. Sus operaciones reales necesitan sus tablas, permisos y validaciones de servidor. No se registrarán pedidos, pagos ni referidos ficticios.</div>`;
 }
 
 async function createProduct(){
- if(!sessionUser){toast("Inicia sesión primero.");return}
-
+ if(!sessionUser||!myStore){toast("Primero crea tu tienda.");return;}
  const name=$("newPName").value.trim();
  const price=Number($("newPPrice").value);
  const category=$("newPCat").value;
  const image_url=$("newPImage").value.trim()||null;
  const description=$("newPDesc").value.trim();
 
- if(!name||!Number.isFinite(price)||price<0){
-  toast("Completa el nombre y un precio válido.");
-  return;
+ if(!name||!Number.isFinite(price)||price<=0){
+  toast("Escribe un nombre y un precio válido.");return;
  }
 
- const {data:store,error:storeError}=await sb
-  .from("stores")
-  .select("id")
-  .eq("owner_id",sessionUser.id)
-  .maybeSingle();
-
- if(storeError||!store){
-  toast("No encontramos una tienda asociada a esta cuenta. Primero crea tu tienda.");
-  return;
- }
-
- const {error}=await sb.from("products").insert({
-  store_id:store.id,
-  name,
-  price,
-  category,
-  image_url,
-  description,
-  is_active:true
+ const r=await sb.from("products").insert({
+  store_id:myStore.id,name,price,category,image_url,
+  description,is_active:true
  });
-
- if(error){toast(error.message);return}
-
+ if(r.error){toast("No se publicó: "+r.error.message);return;}
  toast("Producto publicado.");
  await loadData();
 }
 
-/* =====================================
-   PANEL DEL PROPIETARIO
-===================================== */
-function ownerSection(key){
- const box=$("ownerDetail");
- box.classList.remove("hide");
-
- const modules={
-  stats:[
-   "Estadísticas",
-   "Las cifras globales de compradores, vendedores, visitas, ventas y conversiones se conectarán a consultas seguras y registros de actividad."
-  ],
-  users:[
-   "Usuarios y roles",
-   "El propietario podrá asignar y retirar permisos. Nunca se permitirá que una cuenta se convierta en administradora desde el registro público."
-  ],
-  stores:[
-   "Tiendas",
-   "Revisión, suspensión y reactivación con motivo, historial y notificación al propietario."
-  ],
-  moderation:[
-   "Moderación",
-   "Reportes, productos restringidos, revisión de categorías y alertas de precios sospechosos. Una alerta no suspende automáticamente sin revisión."
-  ],
-  payments:[
-   "Planes y pagos",
-   "Prueba PRO de 7 días, plan de $3 al mes, renovaciones y validación de pagos. No se registran cobros ficticios en esta vista."
-  ],
-  riders:[
-   "Riders y entregas",
-   "Registro de repartidores CMAARKET, aprobación del propietario, tarifas por distancia y opción de repartidores propios de cada vendedor."
-  ],
-  referrals:[
-   "Referidos",
-   "Programa PRO: cinco referidos con pago confirmado desbloquean un 20% de descuento en la siguiente renovación del referente."
-  ],
-  campaigns:[
-   "Campañas de temporada",
-   "El propietario administra fechas y decoraciones globales. Los efectos se superponen al diseño personalizado de cada tienda sin reemplazarlo."
-  ],
-  security:[
-   "Seguridad",
-   "Roles protegidos por RLS y funciones de servidor, códigos de recuperación almacenados como hash y bitácora de acciones."
-  ],
-  settings:[
-   "Configuración",
-   "Reglas del marketplace, zonas de cobertura, métodos de pago, categorías y políticas generales."
-  ],
-  preview:[
-   "Vista previa sin cuentas adicionales",
-   "Puedes probar tres vistas aisladas con datos ficticios. No se modifican cuentas ni productos reales."
-  ]
- };
-
- const item=modules[key]||["Módulo",""];
- box.innerHTML=`
-  <div class="row">
-   <h3>${item[0]}</h3>
-   <button class="btn small" onclick="this.parentElement.parentElement.classList.add('hide')">Cerrar</button>
-  </div>
-  <p class="muted">${item[1]}</p>
-  ${key==="preview"?`
-   <div class="actions">
-    <button class="btn primary" onclick="demoPreview('buyer')">Ver como comprador</button>
-    <button class="btn" onclick="demoPreview('seller')">Ver como vendedor</button>
-    <button class="btn gold" onclick="demoPreview('design')">Diseños de tiendas</button>
-   </div>
-   <div id="demoArea"></div>
-  `:`
-   <div class="notice">Módulo preparado como estructura de navegación. Las acciones reales se habilitarán cuando se instalen y prueben las políticas y funciones seguras del backend.</div>
-  `}`;
+function openDemo(){
+ showView("demoView");demoPreview("buyer");
 }
-
-/* =====================================
-   VISTAS DE DEMOSTRACIÓN
-===================================== */
 function demoPreview(type){
- const area=$("demoArea");
- area.innerHTML='<div class="demo-banner">VISTA DE DEMOSTRACIÓN · DATOS FICTICIOS · SOLO LECTURA</div>';
-
+ const a=$("demoArea");
+ const banner='<div class="demo-banner">VISTA DE DEMOSTRACIÓN · INFORMACIÓN FICTICIA · SOLO LECTURA</div>';
  if(type==="buyer"){
-  area.innerHTML+=`
-   <div class="store-preview">
-    <div class="eyebrow">Mercado de ejemplo</div>
-    <h2>Descubre negocios locales</h2>
-    <p>Ropa · Comida · Accesorios · Belleza</p>
-    <div class="grid">
-     <div class="card"><div class="photo">👟</div><div class="cardbody"><b>Tenis urbanos</b><div class="price">$24.00</div></div></div>
-     <div class="card"><div class="photo">👜</div><div class="cardbody"><b>Bolso artesanal</b><div class="price">$18.00</div></div></div>
-    </div>
-   </div>`;
+  a.innerHTML=banner+`
+  <div class="store-preview">
+   <div class="eyebrow">Mercado de ejemplo</div>
+   <h2>Descubre negocios locales</h2>
+   <p>Ropa · Comida · Accesorios · Belleza</p>
+   <div class="grid">
+    <div class="card"><div class="photo">👟</div><div class="cardbody"><b>Tenis urbanos</b><div class="price">$24.00</div></div></div>
+    <div class="card"><div class="photo">👜</div><div class="cardbody"><b>Bolso artesanal</b><div class="price">$18.00</div></div></div>
+   </div>
+  </div>`;
  }else if(type==="seller"){
-  area.innerHTML+=`
-   <div class="store-preview">
-    <h2>Panel de vendedor demo</h2>
-    <div class="stats">
-     <div class="stat"><strong>25</strong><span>Espacios catálogo FREE</span></div>
-     <div class="stat"><strong>5</strong><span>Fotos por semana FREE</span></div>
-    </div>
-    <p>Productos · Catálogos · Destacados · Pedidos · Plan PRO · Invita y gana</p>
-   </div>`;
+  a.innerHTML=banner+`
+  <div class="store-preview">
+   <h2>Panel de vendedor de ejemplo</h2>
+   <div class="stats">
+    <div class="stat"><strong>25</strong><span>Espacios FREE</span></div>
+    <div class="stat"><strong>5</strong><span>Fotos por semana</span></div>
+    <div class="stat"><strong>5</strong><span>Destacados</span></div>
+    <div class="stat"><strong>$3</strong><span>PRO mensual</span></div>
+   </div>
+   <div class="modulegrid section">
+    <div class="module">📦<b>Productos</b><small>Administrar publicaciones</small></div>
+    <div class="module">🗂️<b>Catálogos</b><small>Organizar productos</small></div>
+    <div class="module">🛍️<b>Pedidos</b><small>Gestionar compras</small></div>
+    <div class="module">👑<b>Plan PRO</b><small>Funciones adicionales</small></div>
+    <div class="module">⭐<b>Destacados</b><small>Visibilidad del mercado</small></div>
+    <div class="module">🤝<b>Invita y gana</b><small>Programa de referidos</small></div>
+   </div>
+  </div>`;
+ }else if(type==="owner"){
+  a.innerHTML=banner+`
+  <div class="store-preview">
+   <div class="eyebrow">Centro de control · demostración</div>
+   <h2>Panel del propietario</h2>
+   <p class="tiny">Vista simulada de la organización prevista. No concede permisos administrativos.</p>
+   <div class="stats">
+    <div class="stat"><strong>—</strong><span>Compradores</span></div>
+    <div class="stat"><strong>—</strong><span>Vendedores</span></div>
+    <div class="stat"><strong>—</strong><span>Tiendas</span></div>
+    <div class="stat"><strong>—</strong><span>Pedidos</span></div>
+   </div>
+   <div class="modulegrid section">
+    <div class="module">📊<b>Estadísticas</b><small>Indicadores generales</small></div>
+    <div class="module">👥<b>Usuarios y equipo</b><small>Roles y permisos</small></div>
+    <div class="module">🏪<b>Tiendas</b><small>Revisión y control</small></div>
+    <div class="module">🛡️<b>Moderación</b><small>Productos y reportes</small></div>
+    <div class="module">💳<b>Pagos y PRO</b><small>Planes y renovaciones</small></div>
+    <div class="module">🛵<b>Riders</b><small>Entregas y tarifas</small></div>
+    <div class="module">🎁<b>Referidos</b><small>Recompensas</small></div>
+    <div class="module">🎄<b>Campañas</b><small>Temporadas y diseños</small></div>
+    <div class="module">🔐<b>Seguridad</b><small>Auditoría y accesos</small></div>
+   </div>
+  </div>`;
  }else{
-  area.innerHTML+=`
-   <div class="store-preview">
-    <h2>Elige el estilo de tu tienda</h2>
-    <div class="grid">
-     <div class="card"><div class="photo">✦</div><div class="cardbody"><b>Elegante</b><p class="tiny">Negro y dorado</p></div></div>
-     <div class="card"><div class="photo" style="background:linear-gradient(135deg,#2a3440,#101820)">✦</div><div class="cardbody"><b>Moderno</b><p class="tiny">Azul y plata</p></div></div>
-     <div class="card"><div class="photo" style="background:linear-gradient(135deg,#56311d,#20120d)">✦</div><div class="cardbody"><b>Artesanal</b><p class="tiny">Tierra y crema</p></div></div>
-    </div>
-   </div>`;
+  a.innerHTML=banner+`
+  <div class="store-preview">
+   <h2>Diseños de tiendas</h2>
+   <div class="grid">
+    <div class="card"><div class="photo">✦</div><div class="cardbody"><b>Elegante</b><p class="tiny">Negro y dorado</p></div></div>
+    <div class="card"><div class="photo" style="background:linear-gradient(135deg,#2a3440,#101820)">✦</div><div class="cardbody"><b>Moderno</b><p class="tiny">Azul y plata</p></div></div>
+    <div class="card"><div class="photo" style="background:linear-gradient(135deg,#56311d,#20120d)">✦</div><div class="cardbody"><b>Artesanal</b><p class="tiny">Tierra y crema</p></div></div>
+   </div>
+  </div>`;
  }
 }
 
-/* =====================================
-   INICIO DE LA APLICACIÓN
-===================================== */
-sb.auth.onAuthStateChange(()=>{
- loadSession();
+function ownerSection(k){
+ const names={
+ stats:"Estadísticas",users:"Usuarios y equipo",stores:"Tiendas",
+ moderation:"Moderación",payments:"Planes y pagos",riders:"Riders y entregas",
+ referrals:"Referidos",campaigns:"Campañas de temporada",security:"Seguridad"
+ };
+ $("ownerDetail").classList.remove("hide");
+ $("ownerDetail").innerHTML=`<h3>${names[k]}</h3><div class="notice">Esta sección necesita funciones seguras del servidor y políticas específicas antes de ejecutar acciones reales. Esta pantalla no cambia roles, suspende cuentas ni registra pagos.</div>`;
+}
+
+sb.auth.onAuthStateChange((event,session)=>{
+ sessionUser=session?.user||null;
+ setTimeout(()=>loadSession(),0);
 });
 
 (async()=>{
